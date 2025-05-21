@@ -45,6 +45,12 @@ async function run() {
         })
 
         // Retrieves all recipes
+        app.get('/allrecipes', async (req, res) => {
+            const result = await recipeCollection.find().toArray()
+
+            res.send(result)
+        })
+
         // Retrieves a specific recipe based on ID
         // Updates a recipe
         // Deletes a recipe
