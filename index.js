@@ -58,7 +58,22 @@ async function run() {
             const result = await recipeCollection.findOne(query)
             res.send(result)
         })
+
         // Updates a recipe
+        app.put('/updateRecipe/:id', async (req, res) => {
+            const id = req.params.id
+            const filter = { _id: new ObjectId(id) }
+            const options = { upsert: true }
+            const updatedRecipe = req.body
+
+            const updateDoc = {
+                $set: updatedRecipe
+            }
+
+            const result = await recipeCollection.updateOne(filter, updateDoc, options)
+
+            res.send(result)
+        })
         // Deletes a recipe
 
 
