@@ -49,17 +49,26 @@ async function run() {
             res.send(result)
         })
 
+        // Retrieve Individual User
+        app.get('/users/:id', async (req, res) => {
+            const id = req.params.id
+            const query = { _id: new ObjectId(id) }
+            const result = await userCollection.findOne(query)
+            res.send(result)
+        })
+
         // Recipe Management
         // Adds a new recipe
         app.post('/addrecipe', async (req, res) => {
             const newRecipe = req.body
             const result = await recipeCollection.insertOne(newRecipe)
-
+            console.log(newRecipe)
             res.send(result)
         })
 
         // Retrieves all recipes
         app.get('/allrecipes', async (req, res) => {
+
             const result = await recipeCollection.find().toArray()
 
             res.send(result)
@@ -69,6 +78,7 @@ async function run() {
         app.get('/allrecipes/:id', async (req, res) => {
             const id = req.params.id
             const query = { _id: new ObjectId(id) }
+            console.log(query)
             const result = await recipeCollection.findOne(query)
             res.send(result)
         })
@@ -94,6 +104,12 @@ async function run() {
         // Recipe Filtering
 
         // User-specific Recipies
+        app.post('/myrecipes/', async (req, res) => {
+            const email = req.body.email
+            const query = { email: email };
+            const recipes = await recipeCollection.find(query).toArray();
+            res.send(recipes)
+        })
 
         // Likes
 
