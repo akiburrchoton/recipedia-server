@@ -1,4 +1,4 @@
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
@@ -52,6 +52,12 @@ async function run() {
         })
 
         // Retrieves a specific recipe based on ID
+        app.get('/allrecipes/:id', async (req, res) => {
+            const id = req.params.id
+            const query = { _id: new ObjectId(id) }
+            const result = await recipeCollection.findOne(query)
+            res.send(result)
+        })
         // Updates a recipe
         // Deletes a recipe
 
