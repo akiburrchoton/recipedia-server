@@ -30,10 +30,24 @@ async function run() {
 
         // Connect to the "recipeDB" database and access its "movies" collection
         const recipeCollection = client.db("recipeDB").collection("recipes")
-
+        const userCollection = client.db("recipeDB").collection("users")
 
         // APIS
-        // User Authentication 
+        // User Authentication
+        // Add a new user
+        app.post('/users', async (req, res) => {
+            const userProfile = req.body
+            const result = await userCollection.insertOne(userProfile)
+            console.log(userProfile)
+            res.send(result)
+        })
+
+        // Retrieve All Users Data
+        app.get('/users', async (req, res) => {
+            const result = await userCollection.find().toArray()
+
+            res.send(result)
+        })
 
         // Recipe Management
         // Adds a new recipe
