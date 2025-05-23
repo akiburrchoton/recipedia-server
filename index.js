@@ -99,11 +99,17 @@ async function run() {
             res.send(result)
         })
         // Deletes a recipe
+        app.delete('/myrecipes/:id', async (req, res) => {
+            const id = req.params.id
+            const query = { _id: new ObjectId(id) };
+            const result = await recipeCollection.deleteOne(query);
 
+            res.send(result)
+        })
 
         // Recipe Filtering
 
-        // User-specific Recipies
+        // User-specific Recipies (Used POST method to receive email for filtering)
         app.post('/myrecipes/', async (req, res) => {
             const email = req.body.email
             const query = { email: email };
