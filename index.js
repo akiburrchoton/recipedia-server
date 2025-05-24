@@ -38,7 +38,6 @@ async function run() {
         app.post('/users', async (req, res) => {
             const userProfile = req.body
             const result = await userCollection.insertOne(userProfile)
-            console.log(userProfile)
             res.send(result)
         })
 
@@ -62,7 +61,6 @@ async function run() {
         app.post('/addrecipe', async (req, res) => {
             const newRecipe = req.body
             const result = await recipeCollection.insertOne(newRecipe)
-            console.log(newRecipe)
             res.send(result)
         })
 
@@ -78,7 +76,6 @@ async function run() {
         app.get('/allrecipes/:id', async (req, res) => {
             const id = req.params.id
             const query = { _id: new ObjectId(id) }
-            console.log(query)
             const result = await recipeCollection.findOne(query)
             res.send(result)
         })
@@ -108,6 +105,12 @@ async function run() {
         })
 
         // Recipe Filtering
+        app.get('/toprecipes', async (req, res) => {
+
+            // const query = sort({ likes: -1 }).limit(6);
+            const recipes = await recipeCollection.find().sort({ likes: -1 }).limit(6).toArray();
+            res.send(recipes)
+        })
 
         // User-specific Recipies (Used POST method to receive email for filtering)
         app.post('/myrecipes/', async (req, res) => {
